@@ -165,7 +165,82 @@ async function loadSlots(){
 
  currentSlots=data || [];
  renderSlots();
+ renderSpinOptions();
  message("Slots loaded successfully.");
+}
+
+function renderSpinOptions(){
+ const select=document.getElementById("spinTarget");
+ if(!select) return;
+
+ const previous=select.value;
+ select.innerHTML="";
+
+ currentSlots.forEach(slot=>{
+  const option=document.createElement("option");
+  option.value=slot.id;
+  option.textContent=String(slot.id).padStart(2,"0")+" - "+(slot.task_name.trim() || "RESERVE");
+  select.appendChild(option);
+ });
+
+ if(previous && currentSlots.some(s=>String(s.id)===previous)){
+  select.value=previous;
+ }
+}
+
+async function adminSpin(){
+ const button=document.getElementById("adminSpinBtn");
+ const output=document.getElementById("spinMessage");
+ const number=Number(document.getElementById("spinTarget").value);
+
+ if(!Number.isInteger(number) || number<1 || number>38){
+  output.textContent="Please select a valid number.";
+  return;
+ }
+
+ const {data:{user},error:authError}=await db.auth.getUser();
+
+ if(authError || !user){
+  output.textContent="Admin login required.";
+  return;
+ }
+
+ button.disabled=true;
+ output.textContent="Sending display command...";
+
+ try{
+  const {data:control,error:readError}=await db
+   .from("firstball_control")
+   .select("spin_id")
+   .eq("id",1)
+   .single();
+
+  if(readError) throw readError;
+
+  const nextSpin=Number(control.spin_id)+1;
+
+  const {error:updateError}=await db
+   .from("firstball_control")
+   .update({
+    target_number:number,
+    spin_id:nextSpin,
+    updated_at:new Date().toISOString()
+   })
+   .eq("id",1);
+
+  if(updateError) throw updateError;
+
+  const selected=currentSlots.find(slot=>slot.id===number);
+  const owner=selected && selected.task_name.trim()
+   ? selected.task_name.trim()
+   : "RESERVE";
+
+  output.textContent="Display command sent: #"+number+" - "+owner;
+ }catch(error){
+  output.textContent="Error: "+error.message;
+ }finally{
+  button.disabled=false;
+ }
 }
 
 function renderSlots(){
@@ -259,5 +334,3 @@ db.auth.onAuthStateChange((event,session)=>{
 
 checkSession();
 </script>
-</body>
-</html>
