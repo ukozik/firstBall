@@ -46,6 +46,46 @@ canvas{width:100%;height:auto;display:block}
  border-top:34px solid #d5a52e;
  filter:drop-shadow(0 2px 2px #555);
 }
+ .announcement{
+ display:none;
+ text-align:center;
+ background:linear-gradient(135deg,#126342,#21865b);
+ color:white;
+ padding:20px 12px;
+ border-radius:15px;
+ margin:18px 0;
+ box-shadow:0 4px 15px #12634230;
+}
+
+.announcement.show{
+ display:block;
+ animation:announcePop .6s ease;
+}
+
+.announcement h2{
+ margin:0;
+ font-size:22px;
+ letter-spacing:1px;
+}
+
+.announcement strong{
+ display:block;
+ color:#f5d47b;
+ font-size:34px;
+ margin:10px 0;
+}
+
+.announcement p{
+ margin:0;
+ font-size:17px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+
+@keyframes announcePop{
+ from{opacity:0;transform:scale(.85)}
+ to{opacity:1;transform:scale(1)}
+}
 .result{
  text-align:center;padding:17px;background:#edf6ef;
  border:1px solid #d4e8d9;border-radius:13px;margin-top:15px;
@@ -100,6 +140,12 @@ footer{text-align:center;color:#87938b;font-size:12px;padding:20px}
    <span id="status">Connecting...</span>
   </div>
 
+  <div class="announcement" id="announcement">
+ <h2>🎉 CONGRATULATIONS! 🎉</h2>
+ <strong id="announcementNumber">NUMBER 00</strong>
+ <p id="announcementName">REGISTERED NAME</p>
+  </div>
+  
   <div class="legend">
    <span><i class="dot" style="background:#b83232"></i>Red</span>
    <span><i class="dot" style="background:#252b32"></i>Black</span>
