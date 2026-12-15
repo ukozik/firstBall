@@ -313,6 +313,18 @@ function showResult(number){
 
  resultNumber.textContent=String(number).padStart(2,"0");
  resultOwner.textContent=name;
+
+ document.getElementById("announcementNumber").textContent=
+  "NUMBER "+String(number).padStart(2,"0");
+
+ document.getElementById("announcementName").textContent=name;
+
+ const announcement=document.getElementById("announcement");
+ announcement.classList.remove("show");
+
+ void announcement.offsetWidth;
+
+ announcement.classList.add("show");
 }
 
 async function loadTable(){
