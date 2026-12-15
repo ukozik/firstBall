@@ -73,6 +73,25 @@ a{color:#176343;font-weight:bold}
 <div id="message"></div>
 </div>
 
+ <div class="card">
+  <h2>Roulette Control</h2>
+  <p style="color:#77847b;font-size:13px">
+    Admin only: Piliin ang number na ipapakita sa public roulette.
+  </p>
+
+  <select id="spinTarget"
+    style="width:100%;padding:12px;border:1px solid #dce5df;border-radius:9px;font-size:15px">
+  </select>
+
+  <div class="actions">
+    <button class="gold" id="adminSpinBtn" onclick="adminSpin()">
+      SPIN DISPLAY
+    </button>
+  </div>
+
+  <div id="spinMessage" style="font-size:13px;margin-top:10px"></div>
+ </div>
+
 <div class="card">
 <h2>Manage Number Owners</h2>
 <p style="color:#77847b;font-size:13px">Add or edit the owner name for each number. Empty names automatically show RESERVE.</p>
