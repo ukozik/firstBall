@@ -289,7 +289,9 @@ function animateToNumber(number){
  if(spinning) return;
 
  const index=number-1;
- const desired=-index*STEP;
+
+// I-center ang mismong number sa pointer.
+const desired=-index*STEP-(STEP/2);
  let finalRotation=desired;
 
  while(finalRotation <= rotation + Math.PI*8){
