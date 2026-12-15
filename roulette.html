@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f4">
+<title>FIRST BALL | Roulette Table</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#24352c;font-family:Arial,sans-serif}
+header{text-align:center;background:#126342;color:white;padding:24px 12px}
+header h1{margin:0;font-size:30px;letter-spacing:2px}
+header p{margin:7px 0 0;color:#d7eadf}
+.wrap{max-width:850px;margin:20px auto;padding:0 12px}
+.panel{background:white;padding:16px;border-radius:15px;box-shadow:0 3px 14px #183c2510;margin-bottom:15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h2{font-size:18px;margin:0}
+.top span{color:#718076;font-size:12px}
+.table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cell{min-height:83px;border-radius:10px;padding:10px 5px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:white}
+.red{background:#b83232}
+.black{background:#252b32}
+.green{background:#16754d}
+.number{font-size:22px;font-weight:bold}
+.owner{font-size:11px;overflow-wrap:anywhere;max-width:100%;line-height:1.3}
+.empty{color:#e5e9e6;font-size:10px}
+.legend{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin:15px 0 5px;font-size:12px;color:#637168}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+footer{text-align:center;color:#87938b;font-size:12px;padding:20px}
+@media(min-width:600px){.table{grid-template-columns:repeat(6,minmax(0,1fr))}.cell{min-height:100px}}
+</style>
+</head>
+<body>
+<header>
+<h1>FIRST BALL</h1>
+<p>NUMBER OWNERS TABLE</p>
+</header>
+
+<div class="wrap">
+<section class="panel">
+<div class="top">
+<h2>ROULETTE TABLE</h2>
+<span id="status">Connecting...</span>
+</div>
+<div class="legend">
+<span><i class="dot" style="background:#b83232"></i>Red</span>
+<span><i class="dot" style="background:#252b32"></i>Black</span>
+<span><i class="dot" style="background:#16754d"></i>Green</span>
+</div>
+</section>
+
+<section class="panel">
+<div class="table" id="table"></div>
+</section>
+<footer>FIRST BALL • Public Viewing Only</footer>
+</div>
+
+<script>
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const table=document.getElementById("table");
+const statusText=document.getElementById("status");
+
+function colorForNumber(n){
+ if(n===1)return "green";
+ return n%2===0?"black":"red";
+}
+
+function render(rows){
+ table.innerHTML="";
+
+ rows.forEach(slot=>{
+  const cell=document.createElement("div");
+  cell.className="cell "+colorForNumber(Number(slot.id));
+
+  const number=document.createElement("div");
+  number.className="number";
+  number.textContent=String(slot.id).padStart(2,"0");
+
+  const owner=document.createElement("div");
+  owner.className="owner";
+
+  if(slot.task_name && slot.task_name.trim()){
+   owner.textContent=slot.task_name;
+  }else{
+   owner.textContent="RESERVE";
+   owner.className="owner empty";
+  }
+
+  cell.append(number,owner);
+  table.appendChild(cell);
+ });
+}
+
+async function loadTable(){
+ const {data,error}=await db
+  .from("firstball_slots")
+  .select("id,task_name")
+  .order("id");
+
+ if(error){
+  statusText.textContent="Connection error";
+  return;
+ }
+
+ render(data||[]);
+ statusText.textContent="● LIVE TABLE";
+}
+
+loadTable();
+
+db.channel("firstball-live")
+ .on("postgres_changes",{
+  event:"*",
+  schema:"public",
+  table:"firstball_slots"
+ },loadTable)
+ .subscribe();
+</script>
+</body>
+</html>
