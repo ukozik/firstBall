@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,210 +11,75 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- background:#f3f6f4;
- color:#24352c;
+ margin:0;background:#f3f6f4;color:#24352c;
  font-family:Arial,sans-serif;
 }
-
 header{
- background:#126342;
- color:white;
- text-align:center;
+ background:#126342;color:white;text-align:center;
  padding:23px 12px;
 }
-
-header h1{
- margin:0;
- font-size:30px;
- letter-spacing:3px;
-}
-
-header p{
- margin:7px 0 0;
- color:#d7eadf;
- font-size:13px;
-}
-
-.wrap{
- max-width:850px;
- margin:20px auto;
- padding:0 12px;
-}
-
+header h1{margin:0;font-size:30px;letter-spacing:3px}
+header p{margin:7px 0 0;color:#d7eadf;font-size:13px}
+.wrap{max-width:850px;margin:20px auto;padding:0 12px}
 .panel{
- background:white;
- padding:17px;
- border-radius:17px;
- box-shadow:0 3px 14px #183c2510;
- margin-bottom:16px;
+ background:white;padding:17px;border-radius:17px;
+ box-shadow:0 3px 14px #183c2510;margin-bottom:16px;
 }
-
 .heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;
 }
-
-.heading h2{
- margin:0;
- font-size:18px;
-}
-
-#status{
- color:#718076;
- font-size:12px;
-}
-
+.heading h2{margin:0;font-size:18px}
+#status{color:#718076;font-size:12px}
 .wheel-area{
- position:relative;
- width:min(100%,430px);
+ position:relative;width:min(100%,430px);
  margin:22px auto;
 }
-
-canvas{
- width:100%;
- height:auto;
- display:block;
-}
-
+canvas{width:100%;height:auto;display:block}
 .pointer{
- position:absolute;
- z-index:3;
- top:-5px;
- left:50%;
+ position:absolute;z-index:3;top:-5px;left:50%;
  transform:translateX(-50%);
- width:0;
- height:0;
+ width:0;height:0;
  border-left:17px solid transparent;
  border-right:17px solid transparent;
  border-top:34px solid #d5a52e;
  filter:drop-shadow(0 2px 2px #555);
 }
-
-.controls{
- display:grid;
- gap:12px;
- max-width:420px;
- margin:10px auto;
-}
-
-select,button{
- width:100%;
- padding:14px;
- border-radius:10px;
- font-size:15px;
-}
-
-select{
- border:1px solid #cbd8cf;
- background:white;
- color:#24352c;
-}
-
-button{
- border:0;
- background:linear-gradient(135deg,#126342,#21865b);
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-
 .result{
- text-align:center;
- padding:17px;
- background:#edf6ef;
- border:1px solid #d4e8d9;
- border-radius:13px;
- margin-top:15px;
+ text-align:center;padding:17px;background:#edf6ef;
+ border:1px solid #d4e8d9;border-radius:13px;margin-top:15px;
 }
-
-.result small{
- color:#65776b;
-}
-
+.result small{color:#65776b}
 .result strong{
- display:block;
- font-size:30px;
- color:#126342;
- margin:7px;
+ display:block;font-size:30px;color:#126342;margin:7px;
 }
-
-.result p{
- margin:0;
- font-size:15px;
-}
-
+.result p{margin:0;font-size:15px}
 .owner-list{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px;
- margin-top:15px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;margin-top:15px;
 }
-
 .owner-item{
- display:flex;
- align-items:center;
- gap:9px;
- background:#f5f8f5;
- border-radius:9px;
- padding:10px;
- min-width:0;
+ display:flex;align-items:center;gap:9px;
+ background:#f5f8f5;border-radius:9px;
+ padding:10px;min-width:0;
 }
-
 .owner-number{
- min-width:34px;
- height:34px;
- display:grid;
- place-items:center;
- border-radius:8px;
- background:#126342;
- color:white;
- font-weight:bold;
+ min-width:34px;height:34px;display:grid;
+ place-items:center;border-radius:8px;
+ background:#126342;color:white;font-weight:bold;
 }
-
-.owner-name{
- font-size:13px;
- overflow-wrap:anywhere;
-}
-
-.empty{
- color:#9aa69d;
-}
-
+.owner-name{font-size:13px;overflow-wrap:anywhere}
+.empty{color:#9aa69d}
 .legend{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:14px;
- font-size:12px;
- color:#637168;
- margin:12px 0;
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:14px;font-size:12px;color:#637168;margin:12px 0;
 }
-
 .dot{
- display:inline-block;
- width:10px;
- height:10px;
- border-radius:50%;
- margin-right:5px;
+ display:inline-block;width:10px;height:10px;
+ border-radius:50%;margin-right:5px;
 }
-
-footer{
- text-align:center;
- color:#87938b;
- font-size:12px;
- padding:20px;
-}
-
+footer{text-align:center;color:#87938b;font-size:12px;padding:20px}
 @media(min-width:600px){
  .owner-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -221,7 +87,6 @@ footer{
 </head>
 
 <body>
-
 <header>
  <h1>FIRST BALL</h1>
  <p>38 SLOTS • ROULETTE DISPLAY</p>
@@ -246,15 +111,10 @@ footer{
    <canvas id="wheel" width="700" height="700"></canvas>
   </div>
 
-  <div class="controls">
-   <label for="target">Choose a number to highlight:</label>
-   <select id="target"></select>
-  </div>
-
   <div class="result">
-   <small>SELECTED SLOT</small>
+   <small>ADMIN SELECTED SLOT</small>
    <strong id="resultNumber">--</strong>
-   <p id="resultOwner">Choose a number to begin</p>
+   <p id="resultOwner">Waiting for admin...</p>
   </div>
  </section>
 
@@ -267,7 +127,6 @@ footer{
  </section>
 
  <footer>FIRST BALL • Public Viewing Only</footer>
-
 </div>
 
 <script>
@@ -277,6 +136,7 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_n8HpicWZ9_AhIhQ81Lv5PQ_PrIiyf9f";
 
+
 const db = window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
@@ -284,12 +144,8 @@ const db = window.supabase.createClient(
 
 const canvas = document.getElementById("wheel");
 const ctx = canvas.getContext("2d");
-
-const target = document.getElementById("target");
-const spinBtn = document.getElementById("spinBtn");
 const statusText = document.getElementById("status");
 const ownerList = document.getElementById("ownerList");
-
 const resultNumber = document.getElementById("resultNumber");
 const resultOwner = document.getElementById("resultOwner");
 
@@ -299,6 +155,7 @@ const STEP = Math.PI * 2 / TOTAL;
 let slots = [];
 let rotation = 0;
 let spinning = false;
+let lastSpinId = null;
 
 function colorForNumber(n){
  if(n === 1) return "#16754d";
@@ -323,7 +180,7 @@ function drawWheel(){
  ctx.fillStyle="#c69b37";
  ctx.fill();
 
- // Pockets
+ // Number pockets
  for(let i=0;i<TOTAL;i++){
   const start = -Math.PI/2 + i*STEP;
   const end = start + STEP;
@@ -381,17 +238,10 @@ function drawWheel(){
 
 function renderOwners(){
  ownerList.innerHTML="";
- target.innerHTML="";
 
  for(let n=1;n<=TOTAL;n++){
   const slot=slots.find(s=>Number(s.id)===n);
   const name=slot?.task_name?.trim() || "";
-
-  const option=document.createElement("option");
-  option.value=n;
-  option.textContent=
-   String(n).padStart(2,"0")+" - "+(name || "RESERVE");
-  target.appendChild(option);
 
   const item=document.createElement("div");
   item.className="owner-item";
@@ -411,6 +261,14 @@ function renderOwners(){
  }
 }
 
+function showResult(number){
+ const slot=slots.find(s=>Number(s.id)===number);
+ const name=slot?.task_name?.trim() || "RESERVE";
+
+ resultNumber.textContent=String(number).padStart(2,"0");
+ resultOwner.textContent=name;
+}
+
 async function loadTable(){
  const {data,error}=await db
   .from("firstball_slots")
@@ -425,15 +283,12 @@ async function loadTable(){
 
  slots=data || [];
  renderOwners();
- statusText.textContent="● LIVE TABLE";
- spinBtn.disabled=false;
 }
 
 function animateToNumber(number){
  if(spinning) return;
 
  const index=number-1;
-
  const desired=-index*STEP;
  let finalRotation=desired;
 
@@ -447,13 +302,9 @@ function animateToNumber(number){
  const startTime=performance.now();
 
  spinning=true;
- spinBtn.disabled=true;
- spinBtn.textContent="SPINNING...";
 
  function frame(now){
   const progress=Math.min((now-startTime)/duration,1);
-
-  // Smooth gradual slowdown
   const eased=1-Math.pow(1-progress,4);
 
   rotation=start+distance*eased;
@@ -465,38 +316,83 @@ function animateToNumber(number){
    rotation=finalRotation;
    drawWheel();
 
-   const slot=slots.find(s=>Number(s.id)===number);
-   const name=slot?.task_name?.trim() || "RESERVE";
-
-   resultNumber.textContent=String(number).padStart(2,"0");
-   resultOwner.textContent=name;
-
+   showResult(number);
    spinning=false;
-   spinBtn.disabled=false;
-   spinBtn.textContent="SPIN DISPLAY";
   }
  }
 
  requestAnimationFrame(frame);
 }
 
-spinBtn.addEventListener("click",()=>{
- const number=Number(target.value);
- if(number>=1 && number<=TOTAL){
+async function loadControlState(){
+ const {data,error}=await db
+  .from("firstball_control")
+  .select("target_number,spin_id")
+  .eq("id",1)
+  .single();
+
+ if(error){
+  console.error("Control read error:",error);
+  return;
+ }
+
+ // Show the latest selection without replaying an old animation.
+ if(lastSpinId===null){
+  lastSpinId=Number(data.spin_id);
+  showResult(Number(data.target_number));
+ }
+}
+
+function handleControlUpdate(payload){
+ const control=payload.new;
+ if(!control) return;
+
+ const newSpinId=Number(control.spin_id);
+ const number=Number(control.target_number);
+
+ if(!Number.isInteger(number) || number<1 || number>TOTAL){
+  return;
+ }
+
+ if(lastSpinId===null){
+  lastSpinId=newSpinId;
+  showResult(number);
+  return;
+ }
+
+ if(newSpinId>lastSpinId){
+  lastSpinId=newSpinId;
   animateToNumber(number);
  }
-});
+}
 
-loadTable();
 drawWheel();
 
-db.channel("firstball-live")
+const liveChannel=db.channel("firstball-public-live");
+
+liveChannel
  .on("postgres_changes",{
   event:"*",
   schema:"public",
   table:"firstball_slots"
  },loadTable)
- .subscribe();
+ .on("postgres_changes",{
+  event:"UPDATE",
+  schema:"public",
+  table:"firstball_control",
+  filter:"id=eq.1"
+ },handleControlUpdate)
+ .subscribe(async (status)=>{
+  if(status==="SUBSCRIBED"){
+   statusText.textContent="● LIVE TABLE";
+   await loadTable();
+   await loadControlState();
+  }else if(status==="CHANNEL_ERROR"){
+   statusText.textContent="Connection error";
+  }else if(status==="TIMED_OUT"){
+   statusText.textContent="Reconnecting...";
+  }
+ });
 </script>
 
 </body>
