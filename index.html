@@ -3,208 +3,242 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f7fb">
-<title>FIRST BALL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f5">
+<title>FIRST BALL | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 18px;
-  background: #f4f6fa;
-  color: #202b3c;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 650px;
-  margin: auto;
-}
-
-header {
-  text-align: center;
-  padding: 20px 10px;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 32px;
-  color: #176b50;
-}
-
-header p {
-  color: #7b8797;
-  font-size: 14px;
-}
-
-.progress-card {
-  background: white;
-  padding: 18px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0000000a;
-  margin-bottom: 18px;
-}
-
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: bold;
-}
-
-.progress-bar {
-  height: 10px;
-  background: #e8edf0;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #20a475;
-  transition: width .3s;
-}
-
-.task {
-  background: white;
-  border-radius: 13px;
-  padding: 13px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 2px 8px #00000008;
-}
-
-.number {
-  font-weight: bold;
-  color: #176b50;
-  font-size: 17px;
-  min-width: 27px;
-}
-
-.task-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  font-size: 15px;
-  background: transparent;
-  color: #263448;
-}
-
-.task-input::placeholder {
-  color: #b0b8c3;
-}
-
-.status {
-  font-size: 11px;
-  font-weight: bold;
-  padding: 7px 10px;
-  border-radius: 20px;
-  min-width: 75px;
-  text-align: center;
-}
-
-.join {
-  background: #d9f5e8;
-  color: #138253;
-}
-
-.reserve {
-  background: #edf0f4;
-  color: #788493;
-}
-
-.footer {
-  text-align: center;
-  color: #929cab;
-  font-size: 12px;
-  padding: 20px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#24352c;font-family:Arial,sans-serif}
+header{background:#126342;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:29px;letter-spacing:2px}
+header p{margin:7px 0 0;color:#d7eadf}
+.wrap{max-width:760px;margin:20px auto;padding:0 14px}
+.card{background:white;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 14px #183c2510}
+h2{font-size:18px;margin:0 0 14px}
+input{width:100%;padding:12px;border:1px solid #dce5df;border-radius:9px;font-size:15px;margin:6px 0}
+button{border:0;border-radius:9px;padding:12px 16px;background:#14734d;color:white;font-weight:bold;cursor:pointer}
+button.gold{background:#c49a42;color:#17271d}
+button.light{background:#edf4ef;color:#176343}
+button:disabled{opacity:.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#f0f6f1;border-radius:10px;padding:13px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#176343}
+.stat small{color:#6c7c72}
+.slot{display:flex;align-items:center;gap:10px;border:1px solid #e6ece7;border-radius:10px;padding:10px;margin:8px 0}
+.num{font-weight:bold;color:#176343;width:28px}
+.slot input{margin:0;flex:1;min-width:0}
+.status{font-size:10px;font-weight:bold;padding:7px 9px;border-radius:20px;min-width:76px;text-align:center}
+.join{background:#dff4e7;color:#137449}
+.reserve{background:#edf0ee;color:#77847b}
+#message{font-size:13px;color:#68786e;margin-top:10px}
+.hidden{display:none}
+a{color:#176343;font-weight:bold}
+@media(max-width:420px){.slot{gap:6px;padding:8px}.status{min-width:67px;padding:6px 5px;font-size:9px}}
 </style>
 </head>
-
 <body>
-<div class="container">
 
 <header>
-  <h1>FIRSTBALL</h1>
-  <p>My first ball List</p>
+<h1>FIRST BALL</h1>
+<p>Administrator Dashboard</p>
 </header>
 
-<section class="progress-card">
-  <div class="progress-info">
-    <span>AVAILABLE NUMBERS</span>
-    <span id="count">0 / 38</span>
-  </div>
-  <div class="progress-bar">
-    <div class="progress-fill" id="progress"></div>
-  </div>
+<div class="wrap">
+
+<section class="card" id="loginCard">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Admin password">
+<button onclick="login()">LOGIN</button>
+<div id="loginMessage"></div>
 </section>
 
-<main id="taskList"></main>
-
-<div class="footer">
-  FIRSTBALL • Public View
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Dashboard Overview</h2>
+<div class="stats">
+<div class="stat"><strong>38</strong><small>Total Slots</small></div>
+<div class="stat"><strong id="joined">0</strong><small>JOIN</small></div>
+<div class="stat"><strong id="reserved">38</strong><small>RESERVE</small></div>
 </div>
+<div class="actions">
+<button onclick="saveAll()">SAVE ALL CHANGES</button>
+<button class="gold" onclick="loadSlots()">REFRESH</button>
+<button class="light" onclick="window.open('roulette.html','_blank')">OPEN ROULETTE</button>
+<button class="light" onclick="logout()">LOGOUT</button>
+</div>
+<div id="message"></div>
+</div>
+
+<div class="card">
+<h2>Manage Number Owners</h2>
+<p style="color:#77847b;font-size:13px">Add or edit the owner name for each number. Empty names automatically show RESERVE.</p>
+<div id="slots"></div>
+</div>
+</section>
 
 </div>
 
 <script>
-const taskList = document.getElementById("taskList");
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
 
-for (let i = 1; i <= 38; i++) {
-  const task = document.createElement("div");
-  task.className = "task";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentSlots = [];
 
-  const number = String(i).padStart(2, "0");
-
-  task.innerHTML = `
-    <span class="number">${number}</span>
-    <input
-      class="task-input"
-      type="text"
-      placeholder="BALL NAME"
-      readonly
-    >
-    <span class="status reserve">RESERVE</span>
-  `;
-
-  taskList.appendChild(task);
+function message(text){
+ document.getElementById("message").textContent=text;
 }
 
-function updateStatus() {
-  const inputs = document.querySelectorAll(".task-input");
-  let joined = 0;
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const output=document.getElementById("loginMessage");
 
-  inputs.forEach(input => {
-    const status = input.parentElement.querySelector(".status");
+ if(!email || !password){
+  output.textContent="Enter your email and password.";
+  return;
+ }
 
-    if (input.value.trim() !== "") {
-      status.textContent = "JOIN";
-      status.className = "status join";
-      joined++;
-    } else {
-      status.textContent = "RESERVE";
-      status.className = "status reserve";
-    }
+ output.textContent="Signing in...";
+ const {error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  output.textContent=error.message;
+  return;
+ }
+
+ await checkSession();
+}
+
+async function checkSession(){
+ const {data:{session}}=await db.auth.getSession();
+
+ if(session){
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  await loadSlots();
+ }
+}
+
+async function logout(){
+ await db.auth.signOut();
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginCard").classList.remove("hidden");
+ document.getElementById("password").value="";
+}
+
+async function loadSlots(){
+ message("Loading slots...");
+
+ const {data,error}=await db
+  .from("firstball_slots")
+  .select("id,task_name")
+  .order("id");
+
+ if(error){
+  message("Error: "+error.message);
+  return;
+ }
+
+ currentSlots=data || [];
+ renderSlots();
+ message("Slots loaded successfully.");
+}
+
+function renderSlots(){
+ const container=document.getElementById("slots");
+ container.innerHTML="";
+ let joined=0;
+
+ currentSlots.forEach(slot=>{
+  const name=slot.task_name || "";
+  const isJoined=name.trim()!=="";
+  if(isJoined) joined++;
+
+  const row=document.createElement("div");
+  row.className="slot";
+
+  const num=document.createElement("span");
+  num.className="num";
+  num.textContent=String(slot.id).padStart(2,"0");
+
+  const input=document.createElement("input");
+  input.type="text";
+  input.placeholder="TASK NAME";
+  input.value=name;
+  input.maxLength=100;
+  input.dataset.id=slot.id;
+
+  const status=document.createElement("span");
+  status.className="status "+(isJoined?"join":"reserve");
+  status.textContent=isJoined?"JOIN":"RESERVE";
+
+  input.addEventListener("input",()=>{
+   const hasName=input.value.trim()!=="";
+   status.className="status "+(hasName?"join":"reserve");
+   status.textContent=hasName?"JOIN":"RESERVE";
+   updateCounts();
   });
 
-  document.getElementById("count").textContent =
-    joined + " / 38";
+  row.append(num,input,status);
+  container.appendChild(row);
+ });
 
-  document.getElementById("progress").style.width =
-    (joined / 38 * 100) + "%";
+ document.getElementById("joined").textContent=joined;
+ document.getElementById("reserved").textContent=38-joined;
 }
 
-updateStatus();
+function updateCounts(){
+ const inputs=document.querySelectorAll("#slots input");
+ let joined=0;
+ inputs.forEach(input=>{
+  if(input.value.trim()!=="") joined++;
+ });
+ document.getElementById("joined").textContent=joined;
+ document.getElementById("reserved").textContent=38-joined;
+}
+
+async function saveAll(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){
+  message("Please login again.");
+  return;
+ }
+
+ const inputs=document.querySelectorAll("#slots input");
+ message("Saving changes...");
+
+ for(const input of inputs){
+  const id=Number(input.dataset.id);
+  const task_name=input.value.trim();
+
+  const {error}=await db
+   .from("firstball_slots")
+   .update({task_name})
+   .eq("id",id);
+
+  if(error){
+   message("Error saving number "+id+": "+error.message);
+   return;
+  }
+ }
+
+ await loadSlots();
+ message("All 38 slots saved successfully!");
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginCard").classList.remove("hidden");
+ }
+});
+
+checkSession();
 </script>
 </body>
 </html>
