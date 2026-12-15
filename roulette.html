@@ -197,7 +197,6 @@ const db = window.supabase.createClient(
 const canvas = document.getElementById("wheel");
 const ctx = canvas.getContext("2d");
 const statusText = document.getElementById("status");
-const ownerList = document.getElementById("ownerList");
 const resultNumber = document.getElementById("resultNumber");
 const resultOwner = document.getElementById("resultOwner");
 
@@ -315,30 +314,6 @@ function drawWheel(){
  ctx.restore();
 }
 
-function renderOwners(){
- ownerList.innerHTML="";
-
- for(let n=1;n<=TOTAL;n++){
-  const slot=slots.find(s=>Number(s.id)===n);
-  const name=slot?.task_name?.trim() || "";
-
-  const item=document.createElement("div");
-  item.className="owner-item";
-
-  const number=document.createElement("div");
-  number.className="owner-number";
-  number.textContent=String(n).padStart(2,"0");
-
-  const owner=document.createElement("div");
-  owner.className="owner-name";
-  owner.textContent=name || "RESERVE";
-
-  if(!name) owner.classList.add("empty");
-
-  item.append(number,owner);
-  ownerList.appendChild(item);
- }
-}
 
 let announcementTimer;
 
@@ -382,7 +357,6 @@ async function loadTable(){
  }
 
  slots=data || [];
- renderOwners();
 }
 
 function animateToNumber(number){
