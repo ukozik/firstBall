@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<title>FIRST BALL</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #f4f6fa;
+  color: #202b3c;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #176b50;
+}
+
+header p {
+  color: #7b8797;
+  font-size: 14px;
+}
+
+.progress-card {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0000000a;
+  margin-bottom: 18px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #e8edf0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #20a475;
+  transition: width .3s;
+}
+
+.task {
+  background: white;
+  border-radius: 13px;
+  padding: 13px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px #00000008;
+}
+
+.number {
+  font-weight: bold;
+  color: #176b50;
+  font-size: 17px;
+  min-width: 27px;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+  color: #263448;
+}
+
+.task-input::placeholder {
+  color: #b0b8c3;
+}
+
+.status {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 7px 10px;
+  border-radius: 20px;
+  min-width: 75px;
+  text-align: center;
+}
+
+.join {
+  background: #d9f5e8;
+  color: #138253;
+}
+
+.reserve {
+  background: #edf0f4;
+  color: #788493;
+}
+
+.footer {
+  text-align: center;
+  color: #929cab;
+  font-size: 12px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>FIRSTBALL</h1>
+  <p>My first ball List</p>
+</header>
+
+<section class="progress-card">
+  <div class="progress-info">
+    <span>AVAILABLE NUMBERS</span>
+    <span id="count">0 / 38</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+</section>
+
+<main id="taskList"></main>
+
+<div class="footer">
+  FIRSTBALL • Public View
+</div>
+
+</div>
+
+<script>
+const taskList = document.getElementById("taskList");
+
+for (let i = 1; i <= 38; i++) {
+  const task = document.createElement("div");
+  task.className = "task";
+
+  const number = String(i).padStart(2, "0");
+
+  task.innerHTML = `
+    <span class="number">${number}</span>
+    <input
+      class="task-input"
+      type="text"
+      placeholder="BALL NAME"
+      readonly
+    >
+    <span class="status reserve">RESERVE</span>
+  `;
+
+  taskList.appendChild(task);
+}
+
+function updateStatus() {
+  const inputs = document.querySelectorAll(".task-input");
+  let joined = 0;
+
+  inputs.forEach(input => {
+    const status = input.parentElement.querySelector(".status");
+
+    if (input.value.trim() !== "") {
+      status.textContent = "JOIN";
+      status.className = "status join";
+      joined++;
+    } else {
+      status.textContent = "RESERVE";
+      status.className = "status reserve";
+    }
+  });
+
+  document.getElementById("count").textContent =
+    joined + " / 38";
+
+  document.getElementById("progress").style.width =
+    (joined / 38 * 100) + "%";
+}
+
+updateStatus();
+</script>
+</body>
+</html>
