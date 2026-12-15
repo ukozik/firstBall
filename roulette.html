@@ -123,13 +123,25 @@ footer{text-align:center;color:#87938b;font-size:12px;padding:20px}
 @media(min-width:600px){
  .owner-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+ .viewer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e8f7ef;
+  color: #126342;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 8px;
+ }
 </style>
 </head>
 
 <body>
 <header>
  <h1>FIRST BALL</h1>
- <p>38 SLOTS • ROULETTE DISPLAY</p>
+ <p>ROULETTE DISPLAY</p>
 </header>
 
 <div class="wrap">
@@ -197,6 +209,33 @@ function colorForNumber(n){
  if(n === 1) return "#16754d";
  return n % 2 === 0 ? "#252b32" : "#b83232";
 }
+ // LIVE VIEWERS COUNTER
+const viewerId = "viewer-" +
+  Math.random().toString(36).slice(2);
+
+const viewerChannel = db.channel("firstball-viewers", {
+  config: {
+    presence: {
+      key: viewerId
+    }
+  }
+});
+
+viewerChannel
+  .on("presence", { event: "sync" }, () => {
+    const viewers = viewerChannel.presenceState();
+    const count = Object.keys(viewers).length;
+
+    document.getElementById("viewerCount").textContent =
+      count + (count === 1 ? " VIEWER" : " VIEWERS");
+  })
+  .subscribe(async (status) => {
+    if (status === "SUBSCRIBED") {
+      await viewerChannel.track({
+        online_at: new Date().toISOString()
+      });
+    }
+  });
 
 function drawWheel(){
  const cx = 350;
