@@ -308,25 +308,34 @@ function renderOwners(){
  }
 }
 
-function showResult(number){
- const slot=slots.find(s=>Number(s.id)===number);
- const name=slot?.task_name?.trim() || "RESERVE";
+let announcementTimer;
 
- resultNumber.textContent=String(number).padStart(2,"0");
- resultOwner.textContent=name;
+function showResult(number, announce = true) {
+  const slot = slots.find(s => Number(s.id) === number);
+  const name = slot?.task_name?.trim() || "RESERVE";
 
- document.getElementById("announcementNumber").textContent=
-  "NUMBER "+String(number).padStart(2,"0");
+  resultNumber.textContent = String(number).padStart(2, "0");
+  resultOwner.textContent = name;
 
- document.getElementById("announcementName").textContent=name;
+  const announcement = document.getElementById("announcement");
 
- const announcement=document.getElementById("announcement");
- announcement.classList.remove("show");
+  document.getElementById("announcementNumber").textContent =
+    "NUMBER " + String(number).padStart(2, "0");
 
- void announcement.offsetWidth;
+  document.getElementById("announcementName").textContent = name;
 
- announcement.classList.add("show");
-}
+  clearTimeout(announcementTimer);
+  announcement.classList.remove("show");
+
+  if (announce) {
+    void announcement.offsetWidth;
+    announcement.classList.add("show");
+
+    announcementTimer = setTimeout(() => {
+      announcement.classList.remove("show");
+    }, 3000);
+  }
+                                        }
 
 async function loadTable(){
  const {data,error}=await db
@@ -400,7 +409,7 @@ async function loadControlState(){
  // Show the latest selection without replaying an old animation.
  if(lastSpinId===null){
   lastSpinId=Number(data.spin_id);
-  showResult(Number(data.target_number));
+  showResult(Number(data.target_number), false);
  }
 }
 
@@ -417,7 +426,7 @@ function handleControlUpdate(payload){
 
  if(lastSpinId===null){
   lastSpinId=newSpinId;
-  showResult(number);
+  showResult(number, false);
   return;
  }
 
