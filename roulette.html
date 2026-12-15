@@ -135,13 +135,37 @@ footer{text-align:center;color:#87938b;font-size:12px;padding:20px}
   font-weight: bold;
   margin-left: 8px;
  }
+ .header-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.header-title h1 {
+  margin: 0;
+}
+
+.share-icon {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 19px;
+  padding: 4px;
+  cursor: pointer;
+}
 </style>
 </head>
 
 <body>
-<header>
- <h1>FIRST BALL</h1>
- <p>ROULETTE DISPLAY</p>
+<header class="main-header">
+  <div class="header-title">
+    <h1>FIRST BALL</h1>
+    <button class="share-icon" onclick="shareRoulette()" aria-label="Share link">
+      🔗
+    </button>
+  </div>
+  <p>ROULETTE DISPLAY</p>
 </header>
 
 <div class="wrap">
@@ -239,6 +263,27 @@ viewerChannel
       });
     }
   });
+
+ async function shareRoulette() {
+  const shareData = {
+    title: "FIRST BALL",
+    text: "Visit FIRST BALL - Public Roulette",
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(shareData.url);
+      alert("FIRST BALL link copied!");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Unable to share. Please copy the page link.");
+    }
+  }
+ }
 
 function drawWheel(){
  const cx = 350;
