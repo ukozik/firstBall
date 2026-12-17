@@ -45,7 +45,8 @@ h2{
  margin:auto;
  display:grid;
  place-items:center;
- perspective:1000px;
+ perspective:700px;
+perspective-origin:50% 50%;
  touch-action:none;
  cursor:grab;
 }
@@ -100,18 +101,18 @@ h2{
  border-radius:50%;
 }
 
-.g1{left:96px;top:30px;transform:translateZ(25px)}
-.g2{left:60px;top:75px;transform:translateZ(5px)}
-.g3{left:132px;top:75px;transform:translateZ(35px)}
-.g4{left:25px;top:120px;transform:translateZ(15px)}
-.g5{left:96px;top:120px;transform:translateZ(45px)}
-.g6{left:167px;top:120px;transform:translateZ(10px)}
-.g7{left:60px;top:165px;transform:translateZ(35px)}
-.g8{left:132px;top:165px;transform:translateZ(5px)}
-.g9{left:96px;top:210px;transform:translateZ(40px)}
-.g10{left:60px;top:255px;transform:translateZ(15px)}
-.g11{left:132px;top:255px;transform:translateZ(25px)}
-.g12{left:96px;top:300px;transform:translateZ(35px)}
+.g1{left:96px;top:30px;transform:translate3d(0px,0px,55px)}
+.g2{left:60px;top:75px;transform:translate3d(0px,0px,-55px)}
+.g3{left:132px;top:75px;transform:translate3d(0px,0px,20px)}
+.g4{left:25px;top:120px;transform:translate3d(0px,0px,-35px)}
+.g5{left:96px;top:120px;transform:translate3d(0px,0px,70px)}
+.g6{left:167px;top:120px;transform:translate3d(0px,0px,-65px)}
+.g7{left:60px;top:165px;transform:translate3d(0px,0px,45px)}
+.g8{left:132px;top:165px;transform:translate3d(0px,0px,-45px)}
+.g9{left:96px;top:210px;transform:translate3d(0px,0px,65px)}
+.g10{left:60px;top:255px;transform:translate3d(0px,0px,-50px)}
+.g11{left:132px;top:255px;transform:translate3d(0px,0px,35px)}
+.g12{left:96px;top:300px;transform:translate3d(0px,0px,-20px)}
 
 .leaf{
  position:absolute;
@@ -290,7 +291,7 @@ scene.addEventListener("pointermove",e=>{
  if(pointers.size===1 && dragging){
   rotateY+=(e.clientX-lastX)*0.7;
   rotateX-=(e.clientY-lastY)*0.7;
-  rotateX=Math.max(-75,Math.min(75,rotateX));
+  rotateX=Math.max(-180,Math.min(180,rotateX));
   lastX=e.clientX;
   lastY=e.clientY;
   update();
