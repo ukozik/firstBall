@@ -3,150 +3,333 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D Grapes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>3D Grapes V2</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 35%,#593574,#21152f 55%,#08050d);
+ font-family:Arial,sans-serif;
+ color:white;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, #302044, #090611);
-  font-family: Arial, sans-serif;
-  color: white;
+.app{
+ width:100%;
+ text-align:center;
 }
 
-.scene {
-  width: 320px;
-  height: 430px;
-  display: grid;
-  place-items: center;
-  perspective: 900px;
+h2{
+ letter-spacing:5px;
+ color:#e3bdff;
+ text-shadow:0 0 18px #b65cff;
+ margin:20px 0 5px;
 }
 
-.bunch {
-  position: relative;
-  width: 260px;
-  height: 350px;
-  transform-style: preserve-3d;
-  animation: float 4s ease-in-out infinite;
+.hint{
+ color:#cbb5db;
+ font-size:12px;
 }
 
-.grape {
-  position: absolute;
-  width: 67px;
-  height: 67px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 23%,
-      #e5b5ff 0%, #a94bda 12%,
-      #7620aa 40%, #3b075d 78%, #180326 100%);
-  box-shadow:
-    inset -9px -12px 16px #170022aa,
-    inset 5px 5px 12px #ffffff50,
-    0 8px 12px #0008;
+.scene{
+ width:min(92vw,420px);
+ height:min(65vh,480px);
+ min-height:350px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ perspective:1000px;
+ touch-action:none;
+ cursor:grab;
 }
 
-.grape::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 14px;
-  width: 15px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ffffffa0;
-  filter: blur(3px);
+.scene:active{cursor:grabbing}
+
+.bunch{
+ position:relative;
+ width:260px;
+ height:350px;
+ transform-style:preserve-3d;
+ will-change:transform;
 }
 
-.g1 {left:96px;top:30px}
-.g2 {left:60px;top:75px}
-.g3 {left:132px;top:75px}
-.g4 {left:25px;top:120px}
-.g5 {left:96px;top:120px}
-.g6 {left:167px;top:120px}
-.g7 {left:60px;top:165px}
-.g8 {left:132px;top:165px}
-.g9 {left:96px;top:210px}
-.g10 {left:60px;top:255px}
-.g11 {left:132px;top:255px}
-.g12 {left:96px;top:300px}
-
-.leaf {
-  position: absolute;
-  top: 0;
-  left: 85px;
-  width: 90px;
-  height: 48px;
-  background: linear-gradient(135deg,#b4ed58,#267b24 65%,#104018);
-  border-radius: 5px 90% 5px 90%;
-  transform: rotate(-20deg);
-  box-shadow: 0 5px 12px #0008;
-  z-index: 5;
+.grape{
+ position:absolute;
+ width:70px;
+ height:70px;
+ border-radius:50%;
+ background:
+ radial-gradient(circle at 28% 20%,
+ #f8ddff 0%,#d58cf8 5%,
+ #a34bd1 18%,#7620aa 43%,
+ #3c075d 76%,#170321 100%);
+ box-shadow:
+ inset -12px -14px 17px #160020bb,
+ inset 6px 7px 13px #ffffff55,
+ 0 10px 16px #0009;
 }
 
-.leaf::after {
-  content: "";
-  position: absolute;
-  top: 23px;
-  left: 5px;
-  width: 85px;
-  height: 2px;
-  background: #d5f59a99;
-  transform: rotate(-8deg);
+.grape:before{
+ content:"";
+ position:absolute;
+ top:9px;
+ left:14px;
+ width:19px;
+ height:10px;
+ background:#ffffffbb;
+ filter:blur(4px);
+ border-radius:50%;
 }
 
-.stem {
-  position: absolute;
-  top: -35px;
-  left: 128px;
-  width: 12px;
-  height: 65px;
-  border-radius: 10px;
-  background: linear-gradient(90deg,#59351a,#b27b39,#503016);
-  transform: rotate(8deg);
+.grape:after{
+ content:"";
+ position:absolute;
+ bottom:8px;
+ right:13px;
+ width:12px;
+ height:8px;
+ background:#08001077;
+ filter:blur(4px);
+ border-radius:50%;
 }
 
-@keyframes float {
-  0%,100% {transform:translateY(0) rotateY(-8deg)}
-  50% {transform:translateY(-12px) rotateY(8deg)}
+.g1{left:96px;top:30px;transform:translateZ(25px)}
+.g2{left:60px;top:75px;transform:translateZ(5px)}
+.g3{left:132px;top:75px;transform:translateZ(35px)}
+.g4{left:25px;top:120px;transform:translateZ(15px)}
+.g5{left:96px;top:120px;transform:translateZ(45px)}
+.g6{left:167px;top:120px;transform:translateZ(10px)}
+.g7{left:60px;top:165px;transform:translateZ(35px)}
+.g8{left:132px;top:165px;transform:translateZ(5px)}
+.g9{left:96px;top:210px;transform:translateZ(40px)}
+.g10{left:60px;top:255px;transform:translateZ(15px)}
+.g11{left:132px;top:255px;transform:translateZ(25px)}
+.g12{left:96px;top:300px;transform:translateZ(35px)}
+
+.leaf{
+ position:absolute;
+ top:0;
+ left:85px;
+ width:90px;
+ height:48px;
+ background:linear-gradient(135deg,#c3f86a,#388e32 60%,#123e18);
+ border-radius:5px 90% 5px 90%;
+ transform:rotate(-20deg) translateZ(40px);
+ box-shadow:0 5px 15px #0009;
+ z-index:10;
 }
 
-h2 {
-  text-align: center;
-  letter-spacing: 5px;
-  color: #dba6ff;
+.leaf:after{
+ content:"";
+ position:absolute;
+ top:23px;
+ left:5px;
+ width:85px;
+ height:2px;
+ background:#d5f59a99;
+ transform:rotate(-8deg);
+}
+
+.stem{
+ position:absolute;
+ top:-35px;
+ left:128px;
+ width:12px;
+ height:65px;
+ border-radius:10px;
+ background:linear-gradient(90deg,#59351a,#d19b4b,#503016);
+ transform:rotate(8deg) translateZ(25px);
+}
+
+.shadow{
+ width:170px;
+ height:22px;
+ margin:-5px auto 0;
+ background:#0009;
+ filter:blur(13px);
+ border-radius:50%;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ margin:18px 0;
+}
+
+button{
+ border:1px solid #b76be0;
+ border-radius:25px;
+ padding:11px 20px;
+ color:white;
+ background:linear-gradient(135deg,#762ca3,#40135f);
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:active{transform:scale(.95)}
+
+.zoom-label{
+ color:#d5b8eb;
+ font-size:12px;
 }
 </style>
 </head>
 
 <body>
-<div>
-  <h2>3D GRAPES 🍇</h2>
-  <div class="scene">
-    <div class="bunch">
-      <div class="stem"></div>
-      <div class="leaf"></div>
+<div class="app">
 
-      <div class="grape g1"></div>
-      <div class="grape g2"></div>
-      <div class="grape g3"></div>
-      <div class="grape g4"></div>
-      <div class="grape g5"></div>
-      <div class="grape g6"></div>
-      <div class="grape g7"></div>
-      <div class="grape g8"></div>
-      <div class="grape g9"></div>
-      <div class="grape g10"></div>
-      <div class="grape g11"></div>
-      <div class="grape g12"></div>
-    </div>
-  </div>
+<h2>3D GRAPES 🍇</h2>
+<div class="hint">DRAG TO ROTATE • PINCH TO ZOOM</div>
+
+<div class="scene" id="scene">
+ <div class="bunch" id="bunch">
+  <div class="stem"></div>
+  <div class="leaf"></div>
+
+  <div class="grape g1"></div>
+  <div class="grape g2"></div>
+  <div class="grape g3"></div>
+  <div class="grape g4"></div>
+  <div class="grape g5"></div>
+  <div class="grape g6"></div>
+  <div class="grape g7"></div>
+  <div class="grape g8"></div>
+  <div class="grape g9"></div>
+  <div class="grape g10"></div>
+  <div class="grape g11"></div>
+  <div class="grape g12"></div>
+ </div>
 </div>
+
+<div class="shadow"></div>
+
+<div class="controls">
+ <button onclick="resetView()">↺ RESET</button>
+ <button onclick="toggleAuto()">⟳ AUTO ROTATE</button>
+</div>
+
+<div class="zoom-label" id="zoomLabel">ZOOM: 100%</div>
+
+</div>
+
+<script>
+const scene=document.getElementById("scene");
+const bunch=document.getElementById("bunch");
+const zoomLabel=document.getElementById("zoomLabel");
+
+let rotateX=-12;
+let rotateY=-20;
+let scale=1;
+let auto=true;
+let dragging=false;
+let lastX=0;
+let lastY=0;
+let pointers=new Map();
+let lastPinch=0;
+
+function update(){
+ bunch.style.transform=
+  `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
+
+ zoomLabel.textContent=
+  "ZOOM: "+Math.round(scale*100)+"%";
+}
+
+function resetView(){
+ rotateX=-12;
+ rotateY=-20;
+ scale=1;
+ auto=true;
+ update();
+}
+
+function toggleAuto(){
+ auto=!auto;
+}
+
+function animate(){
+ if(auto && !dragging){
+  rotateY+=0.25;
+  update();
+ }
+ requestAnimationFrame(animate);
+}
+
+scene.addEventListener("pointerdown",e=>{
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ scene.setPointerCapture(e.pointerId);
+
+ if(pointers.size===1){
+  dragging=true;
+  lastX=e.clientX;
+  lastY=e.clientY;
+ }
+ if(pointers.size===2){
+  const p=[...pointers.values()];
+  lastPinch=Math.hypot(
+   p[0].x-p[1].x,
+   p[0].y-p[1].y
+  );
+ }
+ auto=false;
+});
+
+scene.addEventListener("pointermove",e=>{
+ if(!pointers.has(e.pointerId)) return;
+
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+
+ if(pointers.size===1 && dragging){
+  rotateY+=(e.clientX-lastX)*0.7;
+  rotateX-=(e.clientY-lastY)*0.7;
+  rotateX=Math.max(-75,Math.min(75,rotateX));
+  lastX=e.clientX;
+  lastY=e.clientY;
+  update();
+ }
+
+ if(pointers.size===2){
+  const p=[...pointers.values()];
+  const distance=Math.hypot(
+   p[0].x-p[1].x,
+   p[0].y-p[1].y
+  );
+
+  if(lastPinch){
+   scale*=distance/lastPinch;
+   scale=Math.max(.65,Math.min(1.7,scale));
+   update();
+  }
+  lastPinch=distance;
+ }
+});
+
+function releasePointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size===0){
+  dragging=false;
+  lastPinch=0;
+ }
+ if(pointers.size===1){
+  const p=[...pointers.values()][0];
+  lastX=p.x;
+  lastY=p.y;
+ }
+}
+
+scene.addEventListener("pointerup",releasePointer);
+scene.addEventListener("pointercancel",releasePointer);
+
+update();
+animate();
+</script>
 </body>
 </html>
