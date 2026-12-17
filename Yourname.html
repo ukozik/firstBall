@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>3D NAME V1</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+ background:radial-gradient(ellipse at 50% 35%,#49245f,#160d22 60%,#050308);
+ font-family:Arial,sans-serif;
+ color:white;
+}
+
+.app{text-align:center;width:100%}
+
+h2{
+ color:#e4bdff;
+ letter-spacing:5px;
+ text-shadow:0 0 18px #b65cff;
+ margin:20px 0 5px;
+}
+
+.hint{font-size:12px;color:#cbb5db}
+
+.scene{
+ width:min(95vw,500px);
+ height:min(65vh,480px);
+ min-height:350px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ perspective:900px;
+ touch-action:none;
+ cursor:grab;
+}
+
+.scene:active{cursor:grabbing}
+
+.name3d{
+ position:relative;
+ transform-style:preserve-3d;
+ text-align:center;
+ will-change:transform;
+}
+
+.layer{
+ position:relative;
+ display:block;
+ font-size:clamp(48px,13vw,85px);
+ font-weight:1000;
+ line-height:1.05;
+ letter-spacing:4px;
+ white-space:nowrap;
+ color:#f4d8ff;
+ -webkit-text-stroke:1px #ffffff;
+ text-shadow:
+ 0 0 8px #d58aff,
+ 0 0 20px #a93cff,
+ 0 0 40px #8c27d5;
+ transform-style:preserve-3d;
+}
+
+.layer::before{
+ content:attr(data-text);
+ position:absolute;
+ inset:0;
+ color:#7725a9;
+ transform:translateZ(-18px);
+ text-shadow:
+ 1px 1px 0 #511174,
+ 2px 2px 0 #511174,
+ 3px 3px 0 #511174,
+ 4px 4px 0 #511174,
+ 5px 5px 0 #511174,
+ 6px 6px 0 #511174,
+ 7px 7px 0 #511174,
+ 8px 8px 0 #511174,
+ 9px 9px 0 #511174,
+ 10px 10px 0 #511174,
+ 11px 11px 0 #511174,
+ 12px 12px 0 #511174,
+ 13px 13px 0 #511174,
+ 14px 14px 0 #511174,
+ 15px 15px 0 #511174,
+ 16px 16px 0 #511174,
+ 17px 17px 0 #511174,
+ 18px 18px 0 #511174;
+}
+
+.shadow{
+ width:220px;
+ height:22px;
+ margin:10px auto;
+ background:#0009;
+ filter:blur(15px);
+ border-radius:50%;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:15px;
+}
+
+button{
+ border:1px solid #b76be0;
+ border-radius:25px;
+ padding:11px 19px;
+ color:white;
+ background:linear-gradient(135deg,#762ca3,#40135f);
+ font-weight:bold;
+}
+
+button:active{transform:scale(.95)}
+
+.zoom-label{font-size:12px;color:#d5b8eb}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<h2>3D NAME ✨</h2>
+<div class="hint">DRAG TO ROTATE • PINCH TO ZOOM</div>
+
+<div class="scene" id="scene">
+ <div class="name3d" id="name3d">
+  <span class="layer" data-text="YOUR">YOUR</span>
+  <span class="layer" data-text="NAME">NAME</span>
+ </div>
+</div>
+
+<div class="shadow"></div>
+
+<div class="controls">
+ <button onclick="resetView()">↺ RESET</button>
+ <button onclick="toggleAuto()">⟳ AUTO ROTATE</button>
+</div>
+
+<div class="zoom-label" id="zoomLabel">ZOOM: 100%</div>
+
+</div>
+
+<script>
+const scene=document.getElementById("scene");
+const name3d=document.getElementById("name3d");
+const zoomLabel=document.getElementById("zoomLabel");
+
+let rotateX=-12;
+let rotateY=-20;
+let scale=1;
+let auto=true;
+let dragging=false;
+let lastX=0;
+let lastY=0;
+let pointers=new Map();
+let lastPinch=0;
+
+function update(){
+ name3d.style.transform=
+ `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
+
+ zoomLabel.textContent="ZOOM: "+Math.round(scale*100)+"%";
+}
+
+function resetView(){
+ rotateX=-12;
+ rotateY=-20;
+ scale=1;
+ auto=true;
+ update();
+}
+
+function toggleAuto(){auto=!auto}
+
+function animate(){
+ if(auto&&!dragging){
+  rotateY+=0.25;
+  update();
+ }
+ requestAnimationFrame(animate);
+}
+
+scene.addEventListener("pointerdown",e=>{
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ scene.setPointerCapture(e.pointerId);
+
+ if(pointers.size===1){
+  dragging=true;
+  lastX=e.clientX;
+  lastY=e.clientY;
+ }
+
+ if(pointers.size===2){
+  const p=[...pointers.values()];
+  lastPinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+ }
+
+ auto=false;
+});
+
+scene.addEventListener("pointermove",e=>{
+ if(!pointers.has(e.pointerId))return;
+
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+
+ if(pointers.size===1&&dragging){
+  rotateY+=(e.clientX-lastX)*0.7;
+  rotateX-=(e.clientY-lastY)*0.7;
+  rotateX=Math.max(-180,Math.min(180,rotateX));
+  lastX=e.clientX;
+  lastY=e.clientY;
+  update();
+ }
+
+ if(pointers.size===2){
+  const p=[...pointers.values()];
+  const distance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+
+  if(lastPinch){
+   scale*=distance/lastPinch;
+   scale=Math.max(.5,Math.min(2,scale));
+   update();
+  }
+  lastPinch=distance;
+ }
+});
+
+function releasePointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size===0){
+  dragging=false;
+  lastPinch=0;
+ }
+ if(pointers.size===1){
+  const p=[...pointers.values()][0];
+  lastX=p.x;
+  lastY=p.y;
+ }
+}
+
+scene.addEventListener("pointerup",releasePointer);
+scene.addEventListener("pointercancel",releasePointer);
+
+update();
+animate();
+</script>
+</body>
+</html>
