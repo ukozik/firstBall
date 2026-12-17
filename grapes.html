@@ -103,18 +103,18 @@ perspective-origin:50% 50%;
  border-radius:50%;
 }
 
-.g1{left:96px;top:30px;transform:translate3d(0px,0px,55px)}
-.g2{left:60px;top:75px;transform:translate3d(0px,0px,-55px)}
-.g3{left:132px;top:75px;transform:translate3d(0px,0px,20px)}
-.g4{left:25px;top:120px;transform:translate3d(0px,0px,-35px)}
-.g5{left:96px;top:120px;transform:translate3d(0px,0px,70px)}
-.g6{left:167px;top:120px;transform:translate3d(0px,0px,-65px)}
-.g7{left:60px;top:165px;transform:translate3d(0px,0px,45px)}
-.g8{left:132px;top:165px;transform:translate3d(0px,0px,-45px)}
-.g9{left:96px;top:210px;transform:translate3d(0px,0px,65px)}
-.g10{left:60px;top:255px;transform:translate3d(0px,0px,-50px)}
-.g11{left:132px;top:255px;transform:translate3d(0px,0px,35px)}
-.g12{left:96px;top:300px;transform:translate3d(0px,0px,-20px)}
+.g1{left:96px;top:30px;transform:translate3d(0,0,55px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g2{left:60px;top:75px;transform:translate3d(0,0,-55px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g3{left:132px;top:75px;transform:translate3d(0,0,20px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g4{left:25px;top:120px;transform:translate3d(0,0,-35px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g5{left:96px;top:120px;transform:translate3d(0,0,70px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g6{left:167px;top:120px;transform:translate3d(0,0,-65px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g7{left:60px;top:165px;transform:translate3d(0,0,45px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g8{left:132px;top:165px;transform:translate3d(0,0,-45px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g9{left:96px;top:210px;transform:translate3d(0,0,65px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g10{left:60px;top:255px;transform:translate3d(0,0,-50px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g11{left:132px;top:255px;transform:translate3d(0,0,35px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
+.g12{left:96px;top:300px;transform:translate3d(0,0,-20px) rotateY(calc(0deg - var(--ry))) rotateX(calc(0deg - var(--rx)))}
 
 .leaf{
  position:absolute;
@@ -239,12 +239,15 @@ let pointers=new Map();
 let lastPinch=0;
 
 function update(){
- bunch.style.transform=
+ bunch.style.setProperty("--rx", rotateX + "deg");
+ bunch.style.setProperty("--ry", rotateY + "deg");
+
+ bunch.style.transform =
   `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
 
- zoomLabel.textContent=
-  "ZOOM: "+Math.round(scale*100)+"%";
-}
+ zoomLabel.textContent =
+  "ZOOM: " + Math.round(scale*100) + "%";
+ }
 
 function resetView(){
  rotateX=-12;
